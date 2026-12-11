@@ -1,4 +1,4 @@
-# 🩺 Klasifikasi Diagnosis Kanker Payudara dengan K-Nearest Neighbors (KNN)
+# Klasifikasi Diagnosis Kanker Payudara dengan K-Nearest Neighbors (KNN)
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ta10-knn-breast-cancer-foh7pn7fpijk6nb6xcjgd2.streamlit.app)
 
@@ -6,15 +6,15 @@ Tugas Akhir 10 (TA-10) mata praktikum **Pembelajaran Mesin**, Program Studi Tekn
 
 Proyek ini menerapkan algoritma **K-Nearest Neighbors (KNN)** untuk mengklasifikasikan tumor payudara menjadi **jinak (Benign)** atau **ganas (Malignant)** dari 30 fitur hasil pengukuran citra sel. Mulai dari preprocessing, pencarian nilai K optimal, evaluasi model, sampai aplikasi web yang sudah di-deploy.
 
-🔗 **Demo aplikasi:** https://ta10-knn-breast-cancer-foh7pn7fpijk6nb6xcjgd2.streamlit.app
+**Demo aplikasi:** https://ta10-knn-breast-cancer-foh7pn7fpijk6nb6xcjgd2.streamlit.app
 
-> ⚠️ **Disclaimer:** proyek ini dibuat untuk tujuan pembelajaran. Aplikasi **bukan alat diagnosis medis** dan tidak boleh dipakai untuk mengambil keputusan klinis.
+> **Disclaimer:** proyek ini dibuat untuk tujuan pembelajaran. Aplikasi **bukan alat diagnosis medis** dan tidak boleh dipakai untuk mengambil keputusan klinis.
 
 ![Tampilan aplikasi](images/app_jinak.png)
 
 ---
 
-## 📑 Daftar Isi
+## Daftar Isi
 
 1. [Fitur](#-fitur)
 2. [Dataset](#-dataset)
@@ -33,7 +33,7 @@ Proyek ini menerapkan algoritma **K-Nearest Neighbors (KNN)** untuk mengklasifik
 
 ---
 
-## ✨ Fitur
+## Fitur
 
 - Alur lengkap di notebook: **Load Data → Split → Scale → Cari K Optimal → Evaluasi → Prediksi Data Baru**.
 - Standardisasi fitur dengan `StandardScaler` yang **di-fit hanya pada data latih** (tanpa data leakage).
@@ -41,7 +41,7 @@ Proyek ini menerapkan algoritma **K-Nearest Neighbors (KNN)** untuk mengklasifik
 - Evaluasi dengan confusion matrix, accuracy, precision, recall, dan F1-score.
 - Aplikasi web **Streamlit** dengan 30 input fitur, tombol contoh data, hasil prediksi, peluang, dan tabel 7 tetangga terdekat.
 
-## 📊 Dataset
+## Dataset
 
 | Item          | Keterangan                                                                                                                                              |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -56,7 +56,7 @@ Fitur dihitung dari citra _fine needle aspirate_ (FNA) massa payudara. Ada 10 ka
 
 ![Distribusi kelas](images/distribusi_kelas.png)
 
-## 🔬 Metodologi
+## Metodologi
 
 1. **Load & bersihkan data**: kolom `id` dan `Unnamed: 32` dibuang, target di-encode (B = 0, M = 1).
 2. **Train-test split**: 80% latih (455 sampel) dan 20% uji (114 sampel), `stratify=y`, `random_state=42`.
@@ -67,7 +67,7 @@ Fitur dihitung dari citra _fine needle aspirate_ (FNA) massa payudara. Ada 10 ka
 7. **Simulasi data baru**: dua pasien dummy diprediksi menggunakan model dan scaler yang sama.
 8. **Deployment**: model, scaler, dan data pendukung disimpan dengan `joblib` (`model_knn.joblib`), lalu dipakai oleh aplikasi Streamlit.
 
-## 📈 Hasil
+## Hasil
 
 ### Pemilihan nilai K
 
@@ -112,7 +112,7 @@ Cross validation menunjuk K = 3 sebagai yang terbaik (error 2,64%), tetapi K = 7
 
 > Catatan: data uji hanya 114 sampel, sehingga selisih satu sampel setara sekitar 0,88%. Perbedaan K = 5 dan K = 7 tidak signifikan secara statistik.
 
-## 📁 Struktur Repositori
+## Struktur Repositori
 
 ```
 ta10-knn-breast-cancer/
@@ -125,7 +125,7 @@ ta10-knn-breast-cancer/
 └── README.md
 ```
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 ### Prasyarat
 
@@ -183,7 +183,7 @@ Aplikasi terbuka di `http://localhost:8501`.
 
 ![Hasil prediksi kasus ganas](images/app_ganas.png)
 
-## ☁️ Deployment
+## Deployment
 
 Aplikasi di-deploy di **Streamlit Community Cloud**:
 
@@ -191,14 +191,14 @@ Aplikasi di-deploy di **Streamlit Community Cloud**:
 2. Buka [share.streamlit.io](https://share.streamlit.io), login dengan GitHub, lalu pilih **Create app**.
 3. Pilih repositori dan branch `main`, isi **Main file path** dengan `app.py`, lalu **Deploy**.
 
-## 🛠️ Teknologi
+## Teknologi
 
 - **Python**: pandas, NumPy, Matplotlib, Seaborn
 - **Machine Learning**: scikit-learn (`KNeighborsClassifier`, `StandardScaler`, `train_test_split`, `cross_val_score`, `classification_report`, `confusion_matrix`)
 - **Aplikasi web**: Streamlit
 - **Penyimpanan model**: joblib
 
-## ⚠️ Keterbatasan
+## Keterbatasan
 
 - Data uji kecil (114 sampel), sehingga estimasi performa punya ketidakpastian.
 - Pemilihan K memakai data uji sesuai instruksi tugas, sehingga ada risiko sedikit optimistis. Cross validation dipakai sebagai pembanding.
@@ -206,14 +206,14 @@ Aplikasi di-deploy di **Streamlit Community Cloud**:
 - Recall kelas ganas 0,90 berarti masih ada kasus ganas yang terlewat.
 - Aplikasi hanya untuk demonstrasi pembelajaran, bukan untuk diagnosis medis.
 
-## 🔭 Pengembangan Selanjutnya
+## Pengembangan Selanjutnya
 
 - Meningkatkan recall kelas ganas (mis. menurunkan ambang keputusan atau pembobotan tetangga berdasarkan jarak, `weights='distance'`).
 - Mencoba metrik jarak lain (Manhattan, Minkowski).
 - Memilih K dengan cross validation berulang dan `GridSearchCV`.
 - Membandingkan dengan algoritma lain (SVM, Random Forest, ANN).
 
-## 🧯 Pemecahan Masalah
+## Pemecahan Masalah
 
 | Masalah                                                                        | Solusi                                                                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
@@ -222,7 +222,7 @@ Aplikasi di-deploy di **Streamlit Community Cloud**:
 | `FileNotFoundError: data.csv`                                                  | Pastikan `data.csv` berada di folder yang sama dengan notebook dan `app.py`.                                              |
 | Aplikasi online lambat dibuka                                                  | Streamlit Cloud menidurkan aplikasi yang lama tidak dipakai. Klik tombol untuk membangunkannya dan tunggu beberapa detik. |
 
-## 📚 Referensi
+## Referensi
 
 - Cover, T., and Hart, P. (1967). Nearest Neighbor Pattern Classification. _IEEE Transactions on Information Theory_, 13(1), 21–27.
 - Halder, R. K., Uddin, M. N., Uddin, A., and Aryal, S. (2024). Enhancing K-nearest neighbor algorithm: a comprehensive review and performance analysis of modifications. _Journal of Big Data_. https://doi.org/10.1186/s40537-024-00973-y
@@ -230,7 +230,7 @@ Aplikasi di-deploy di **Streamlit Community Cloud**:
 - Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. _Journal of Machine Learning Research_, 12, 2825–2830.
 - Wolberg, W., Mangasarian, O., Street, N., and Street, W. (1993). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B
 
-## 👤 Penulis
+## Penulis
 
 **Soni Moch leviansyah** NIM 301240030
 Program Studi Teknik Informatika, Universitas Bale Bandung
