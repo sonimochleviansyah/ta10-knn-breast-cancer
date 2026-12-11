@@ -43,16 +43,16 @@ Proyek ini menerapkan algoritma **K-Nearest Neighbors (KNN)** untuk mengklasifik
 
 ## 📊 Dataset
 
-| Item | Keterangan |
-|---|---|
-| Nama | Breast Cancer Wisconsin (Diagnostic) |
-| Sumber | [Kaggle (UCI Machine Learning)](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data) / [UCI Repository](https://doi.org/10.24432/C5DW2B) |
-| Jumlah sampel | 569 |
-| Jumlah fitur | 30 fitur numerik |
-| Target | `diagnosis`: **B** = Benign/jinak (357), **M** = Malignant/ganas (212) |
-| Nilai hilang | Tidak ada (kolom kosong `Unnamed: 32` dibuang) |
+| Item          | Keterangan                                                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nama          | Breast Cancer Wisconsin (Diagnostic)                                                                                                                    |
+| Sumber        | [Kaggle (UCI Machine Learning)](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data) / [UCI Repository](https://doi.org/10.24432/C5DW2B) |
+| Jumlah sampel | 569                                                                                                                                                     |
+| Jumlah fitur  | 30 fitur numerik                                                                                                                                        |
+| Target        | `diagnosis`: **B** = Benign/jinak (357), **M** = Malignant/ganas (212)                                                                                  |
+| Nilai hilang  | Tidak ada (kolom kosong `Unnamed: 32` dibuang)                                                                                                          |
 
-Fitur dihitung dari citra *fine needle aspirate* (FNA) massa payudara. Ada 10 karakteristik inti sel: `radius`, `texture`, `perimeter`, `area`, `smoothness`, `compactness`, `concavity`, `concave points`, `symmetry`, `fractal_dimension`. Masing-masing dalam tiga bentuk: **mean**, **standard error (se)**, dan **worst**, sehingga totalnya 30 fitur.
+Fitur dihitung dari citra _fine needle aspirate_ (FNA) massa payudara. Ada 10 karakteristik inti sel: `radius`, `texture`, `perimeter`, `area`, `smoothness`, `compactness`, `concavity`, `concave points`, `symmetry`, `fractal_dimension`. Masing-masing dalam tiga bentuk: **mean**, **standard error (se)**, dan **worst**, sehingga totalnya 30 fitur.
 
 ![Distribusi kelas](images/distribusi_kelas.png)
 
@@ -75,22 +75,22 @@ Fitur dihitung dari citra *fine needle aspirate* (FNA) massa payudara. Ada 10 ka
 
 - Error rate terendah **4,39%** dicapai pada **K = 5** dan **K = 7**.
 - **K = 7** dipilih karena ganjil (menghindari seri) dan kurvanya lebih stabil dibanding K = 5.
-- K sangat kecil cenderung *overfitting* (error K = 2 sebesar 8,77%), sedangkan K besar mendatar di sekitar 5,26% mulai K = 24 (mengarah ke *underfitting*).
+- K sangat kecil cenderung _overfitting_ (error K = 2 sebesar 8,77%), sedangkan K besar mendatar di sekitar 5,26% mulai K = 24 (mengarah ke _underfitting_).
 
 ![Test vs CV](images/test_vs_cv.png)
 
 Cross validation menunjuk K = 3 sebagai yang terbaik (error 2,64%), tetapi K = 7 tetap berada di zona error rendah (3,08%).
 
-| K | Error uji (%) | Error CV (%) |
-|---:|---:|---:|
-| 1 | 7,02 | 4,40 |
-| 3 | 6,14 | 2,64 |
-| 5 | 4,39 | 3,52 |
-| **7** | **4,39** | **3,08** |
-| 9 | 5,26 | 3,52 |
-| 15 | 5,26 | 3,96 |
-| 25 | 5,26 | 4,62 |
-| 40 | 5,26 | 4,84 |
+|     K | Error uji (%) | Error CV (%) |
+| ----: | ------------: | -----------: |
+|     1 |          7,02 |         4,40 |
+|     3 |          6,14 |         2,64 |
+|     5 |          4,39 |         3,52 |
+| **7** |      **4,39** |     **3,08** |
+|     9 |          5,26 |         3,52 |
+|    15 |          5,26 |         3,96 |
+|    25 |          5,26 |         4,62 |
+|    40 |          5,26 |         4,84 |
 
 ### Evaluasi model final (K = 7)
 
@@ -98,17 +98,17 @@ Cross validation menunjuk K = 3 sebagai yang terbaik (error 2,64%), tetapi K = 7
 
 ![Confusion matrix](images/confusion_matrix.png)
 
-| Kelas | Precision | Recall | F1-score | Support |
-|---|---:|---:|---:|---:|
-| Jinak (B) | 0,95 | 0,99 | 0,97 | 72 |
-| Ganas (M) | 0,97 | 0,90 | 0,94 | 42 |
-| **Accuracy** | | | **0,96** | 114 |
-| Macro avg | 0,96 | 0,95 | 0,95 | 114 |
-| Weighted avg | 0,96 | 0,96 | 0,96 | 114 |
+| Kelas        | Precision | Recall | F1-score | Support |
+| ------------ | --------: | -----: | -------: | ------: |
+| Jinak (B)    |      0,95 |   0,99 |     0,97 |      72 |
+| Ganas (M)    |      0,97 |   0,90 |     0,94 |      42 |
+| **Accuracy** |           |        | **0,96** |     114 |
+| Macro avg    |      0,96 |   0,95 |     0,95 |     114 |
+| Weighted avg |      0,96 |   0,96 |     0,96 |     114 |
 
 - Confusion matrix: TN = 71, FP = 1, FN = 4, TP = 38.
 - Model tidak bias parah ke satu kelas, tetapi sedikit condong ke kelas jinak (recall 0,99 vs 0,90).
-- Dalam konteks medis, *false negative* (kasus ganas terlewat) adalah kesalahan paling berbahaya, jadi recall kelas ganas adalah metrik yang perlu ditingkatkan.
+- Dalam konteks medis, _false negative_ (kasus ganas terlewat) adalah kesalahan paling berbahaya, jadi recall kelas ganas adalah metrik yang perlu ditingkatkan.
 
 > Catatan: data uji hanya 114 sampel, sehingga selisih satu sampel setara sekitar 0,88%. Perbedaan K = 5 dan K = 7 tidak signifikan secara statistik.
 
@@ -175,7 +175,7 @@ Aplikasi terbuka di `http://localhost:8501`.
 ## 🖱️ Cara Menggunakan Aplikasi
 
 1. Buka aplikasi (lokal atau [versi online](https://ta10-knn-breast-cancer-foh7pn7fpijk6nb6xcjgd2.streamlit.app)).
-2. Klik salah satu tombol contoh: **median kasus JINAK**, **median kasus GANAS**, atau **Reset** (median seluruh data). Atau isi manual ke-30 fitur pada tab *mean*, *se*, dan *worst*.
+2. Klik salah satu tombol contoh: **median kasus JINAK**, **median kasus GANAS**, atau **Reset** (median seluruh data). Atau isi manual ke-30 fitur pada tab _mean_, _se_, dan _worst_.
 3. Klik **Prediksi**.
 4. Aplikasi menampilkan hasil (JINAK atau GANAS), peluang, dan tabel **7 tetangga terdekat** beserta jarak dan labelnya.
 
@@ -202,7 +202,7 @@ Aplikasi di-deploy di **Streamlit Community Cloud**:
 
 - Data uji kecil (114 sampel), sehingga estimasi performa punya ketidakpastian.
 - Pemilihan K memakai data uji sesuai instruksi tugas, sehingga ada risiko sedikit optimistis. Cross validation dipakai sebagai pembanding.
-- KNN adalah *lazy learning*: seluruh data latih disimpan dan jarak dihitung ke semua data setiap prediksi, sehingga kurang efisien pada data yang sangat besar.
+- KNN adalah _lazy learning_: seluruh data latih disimpan dan jarak dihitung ke semua data setiap prediksi, sehingga kurang efisien pada data yang sangat besar.
 - Recall kelas ganas 0,90 berarti masih ada kasus ganas yang terlewat.
 - Aplikasi hanya untuk demonstrasi pembelajaran, bukan untuk diagnosis medis.
 
@@ -215,24 +215,24 @@ Aplikasi di-deploy di **Streamlit Community Cloud**:
 
 ## 🧯 Pemecahan Masalah
 
-| Masalah | Solusi |
-|---|---|
-| `ModuleNotFoundError` | Jalankan `pip install -r requirements.txt` dan pastikan `requirements.txt` ada di folder utama repo. |
-| Peringatan atau error saat memuat `model_knn.joblib` (beda versi scikit-learn) | Jalankan ulang notebook (Run All) agar `model_knn.joblib` dibuat ulang dengan versi scikit-learn di komputermu. |
-| `FileNotFoundError: data.csv` | Pastikan `data.csv` berada di folder yang sama dengan notebook dan `app.py`. |
-| Aplikasi online lambat dibuka | Streamlit Cloud menidurkan aplikasi yang lama tidak dipakai. Klik tombol untuk membangunkannya dan tunggu beberapa detik. |
+| Masalah                                                                        | Solusi                                                                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `ModuleNotFoundError`                                                          | Jalankan `pip install -r requirements.txt` dan pastikan `requirements.txt` ada di folder utama repo.                      |
+| Peringatan atau error saat memuat `model_knn.joblib` (beda versi scikit-learn) | Jalankan ulang notebook (Run All) agar `model_knn.joblib` dibuat ulang dengan versi scikit-learn di komputermu.           |
+| `FileNotFoundError: data.csv`                                                  | Pastikan `data.csv` berada di folder yang sama dengan notebook dan `app.py`.                                              |
+| Aplikasi online lambat dibuka                                                  | Streamlit Cloud menidurkan aplikasi yang lama tidak dipakai. Klik tombol untuk membangunkannya dan tunggu beberapa detik. |
 
 ## 📚 Referensi
 
-- Cover, T., and Hart, P. (1967). Nearest Neighbor Pattern Classification. *IEEE Transactions on Information Theory*, 13(1), 21–27.
-- Halder, R. K., Uddin, M. N., Uddin, A., and Aryal, S. (2024). Enhancing K-nearest neighbor algorithm: a comprehensive review and performance analysis of modifications. *Journal of Big Data*. https://doi.org/10.1186/s40537-024-00973-y
-- Kataria, A., and Singh, M. D. (2013). A Review of Data Classification Using K-Nearest Neighbour Algorithm. *International Journal of Emerging Technology and Advanced Engineering*, 3(6), 354–360.
-- Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
+- Cover, T., and Hart, P. (1967). Nearest Neighbor Pattern Classification. _IEEE Transactions on Information Theory_, 13(1), 21–27.
+- Halder, R. K., Uddin, M. N., Uddin, A., and Aryal, S. (2024). Enhancing K-nearest neighbor algorithm: a comprehensive review and performance analysis of modifications. _Journal of Big Data_. https://doi.org/10.1186/s40537-024-00973-y
+- Kataria, A., and Singh, M. D. (2013). A Review of Data Classification Using K-Nearest Neighbour Algorithm. _International Journal of Emerging Technology and Advanced Engineering_, 3(6), 354–360.
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. _Journal of Machine Learning Research_, 12, 2825–2830.
 - Wolberg, W., Mangasarian, O., Street, N., and Street, W. (1993). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B
 
 ## 👤 Penulis
 
-**[Nama Lengkap]** (NIM [NIM])
+**Soni Moch leviansyah** NIM 301240030
 Program Studi Teknik Informatika, Universitas Bale Bandung
 Dosen Pengampu: Mohammad Bayu Anggara, S.Kom., M.Kom.
 
